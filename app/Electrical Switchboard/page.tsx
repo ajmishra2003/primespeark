@@ -94,7 +94,7 @@ const services = [
       "Switchboard solutions for houses, apartments and residential properties.",
   },
   {
-    icon: Building2,
+    icon: Building2
     title: "Commercial Switchboard Upgrades",
     description:
       "Electrical switchboard upgrades for commercial properties and businesses.",
