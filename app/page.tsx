@@ -205,70 +205,86 @@ export default function Home() {
 
       {/* HEADER */}
       
-{/* HEADER */}
-<header className="sticky top-0 z-50 border-b border-white/10 bg-[#05070C]/95 backdrop-blur-xl">
-  <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+{/* RESPONSIVE HEADER */}
+<header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#05070C]/95 backdrop-blur-xl">
+  <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
 
+    {/* LOGO */}
     <a href="#home" className="shrink-0">
       <img
         src="/images/logo.png"
         alt="Prime Spark Electrical Logo"
-        className="h-12 w-auto object-contain sm:h-14"
+        className="h-10 w-auto object-contain sm:h-12 lg:h-14"
       />
     </a>
 
-    <nav className="hidden items-center gap-4 text-sm font-semibold text-white 2xl:flex">
+    {/* DESKTOP NAVIGATION */}
+    <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7">
       {navItems.map((item) => (
         <a
           key={item.label}
           href={item.href}
-          className="whitespace-nowrap transition hover:text-[#FCAA2B]"
+          className="whitespace-nowrap text-sm font-semibold text-white transition-colors duration-300 hover:text-[#FCAA2B]"
         >
           {item.label}
         </a>
       ))}
     </nav>
 
+    {/* DESKTOP CALL BUTTON */}
     <a
       href={phoneLink}
-      className="hidden shrink-0 items-center gap-2 rounded-xl bg-[#007DE3] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#FCAA2B] hover:text-[#05070C] lg:flex"
+      className="hidden shrink-0 items-center gap-2 rounded-xl bg-[#007DE3] px-4 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-[#FCAA2B] hover:text-[#05070C] xl:flex"
     >
       <Phone size={17} />
       {phone}
     </a>
 
+    {/* MOBILE MENU BUTTON */}
     <button
+      type="button"
       onClick={() => setMenuOpen(!menuOpen)}
-      className="rounded-lg border border-white/20 p-2 text-white transition hover:bg-white/10 2xl:hidden"
-      aria-label="Toggle navigation"
+      className="flex items-center justify-center rounded-lg border border-white/20 p-2 text-white transition hover:border-[#FCAA2B] hover:text-[#FCAA2B] xl:hidden"
+      aria-label={menuOpen ? "Close navigation" : "Open navigation"}
       aria-expanded={menuOpen}
     >
       {menuOpen ? <X size={24} /> : <Menu size={24} />}
     </button>
   </div>
 
-  {menuOpen && (
-    <nav className="flex flex-col gap-1 border-t border-white/10 bg-[#05070C] px-5 py-5 text-white 2xl:hidden">
+  {/* MOBILE / TABLET DROPDOWN */}
+  <div
+    className={`overflow-hidden border-t border-white/10 bg-[#05070C] transition-all duration-300 xl:hidden ${
+      menuOpen
+        ? "max-h-[600px] opacity-100"
+        : "pointer-events-none max-h-0 opacity-0"
+    }`}
+  >
+    <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6 lg:px-8">
+
       {navItems.map((item) => (
         <a
           key={item.label}
           href={item.href}
           onClick={() => setMenuOpen(false)}
-          className="rounded-lg px-3 py-3 font-semibold transition hover:bg-white/10 hover:text-[#FCAA2B]"
+          className="rounded-lg px-4 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-white/10 hover:text-[#FCAA2B]"
         >
           {item.label}
         </a>
       ))}
 
+      {/* MOBILE CALL BUTTON */}
       <a
         href={phoneLink}
-        className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#007DE3] p-4 font-bold text-white"
+        onClick={() => setMenuOpen(false)}
+        className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#007DE3] px-4 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#FCAA2B] hover:text-[#05070C]"
       >
         <Phone size={18} />
         Call Now: {phone}
       </a>
+
     </nav>
-  )}
+  </div>
 </header>
 
 
