@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Award,
   BadgeCheck,
+  Building2,
   CheckCircle2,
   Clock,
   Flame,
@@ -94,7 +95,7 @@ const services = [
       "Switchboard solutions for houses, apartments and residential properties.",
   },
   {
-    icon: Building2
+    icon: Building2,
     title: "Commercial Switchboard Upgrades",
     description:
       "Electrical switchboard upgrades for commercial properties and businesses.",
@@ -347,7 +348,7 @@ export default function SwitchboardUpgradesPage() {
               Older switchboards may not be designed to handle the electrical
               demands of modern homes and businesses. Upgrading your
               switchboard can improve electrical safety and help your property
-              handle today's power requirements.
+              handle todays power requirements.
             </p>
           </div>
 
@@ -440,7 +441,7 @@ export default function SwitchboardUpgradesPage() {
             <p className="mt-5 leading-8 text-gray-600">
               From replacing outdated switchboards to installing modern
               electrical protection, we provide solutions tailored to your
-              property's requirements.
+              propertys requirements.
             </p>
           </div>
 
