@@ -26,7 +26,7 @@ import {
   CircleDollarSign,
   PlugZap,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const phone = "0401 421 541";
 const phoneLink = "tel:+61401421541";
@@ -189,6 +189,7 @@ const steps = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const navItems = [
     { label: "Home", href: "#home" },
@@ -307,7 +308,7 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: reduceMotion ? 0 : 0.7 }}
           >
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#FCAA2B]/30 bg-[#FCAA2B]/10 px-4 py-2 text-sm font-semibold text-[#FCAA2B]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#FCAA2B]" />
@@ -365,12 +366,16 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : 0.15 }}
             className="relative"
           >
             <div className="absolute -inset-3 rounded-3xl bg-[#007DE3]/30 blur-2xl" />
 
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-800">
+            <motion.div
+              animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-800"
+            >
               <img
                 src="images/banner.webp"
                 alt="Professional electrician working on an electrical installation"
@@ -398,7 +403,7 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
 
         </div>
@@ -412,8 +417,15 @@ export default function Home() {
             { icon: ShieldCheck, title: "Licensed", desc: "& Insured" },
             { icon: Award, title: "10+ Years", desc: "Experience" },
             { icon: BadgeCheck, title: "ASP Level 2", desc: "Accredited" },
-          ].map((item) => (
-            <div key={item.title} className="flex items-center gap-4">
+          ].map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : index * 0.08 }}
+              className="flex items-center gap-4"
+            >
               <div className="rounded-xl bg-[#007DE3]/10 p-3 text-[#007DE3]">
                 <item.icon size={25} />
               </div>
@@ -423,7 +435,7 @@ export default function Home() {
                   {item.desc}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
@@ -564,7 +576,12 @@ export default function Home() {
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
 
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: reduceMotion ? 0 : -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: reduceMotion ? 0 : 0.65 }}
+          >
             <p className="font-bold uppercase tracking-[3px] text-[#FCAA2B]">
               Specialist Electrical Services
             </p>
@@ -592,9 +609,15 @@ export default function Home() {
             >
               Speak to a Level 2 Electrician <ArrowRight size={18} />
             </a>
-          </div>
+          </motion.div>
 
-          <div className="relative">
+          <motion.div
+            initial={{ opacity: 0, x: reduceMotion ? 0 : 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.12 }}
+            className="relative"
+          >
             <div className="absolute -inset-3 rounded-3xl bg-[#007DE3]/20 blur-2xl" />
 
             <img
@@ -602,7 +625,7 @@ export default function Home() {
               alt="Electrician performing electrical work"
               className="relative h-[400px] w-full rounded-3xl object-cover sm:h-[480px]"
             />
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -716,7 +739,12 @@ export default function Home() {
   {/* Section Content */}
   <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2">
 
-    <div>
+    <motion.div
+      initial={{ opacity: 0, x: reduceMotion ? 0 : -24 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: reduceMotion ? 0 : 0.6 }}
+    >
       <p className="font-extrabold uppercase tracking-[3px] text-[#FCAA2B]">
         Local Sydney Electricians
       </p>
@@ -738,17 +766,22 @@ export default function Home() {
         <Phone size={19} />
         Call Our Team
       </a>
-    </div>
+    </motion.div>
 
     <div className="grid grid-cols-2 gap-3">
-      {areas.map((area) => (
-        <div
+      {areas.map((area, index) => (
+        <motion.div
           key={area}
+          initial={{ opacity: 0, scale: 0.94 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : index * 0.06 }}
+          whileHover={reduceMotion ? undefined : { y: -4, scale: 1.02 }}
           className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 p-4 font-bold text-white backdrop-blur-sm"
         >
           <MapPin size={18} className="shrink-0 text-[#FCAA2B]" />
           {area}
-        </div>
+        </motion.div>
       ))}
     </div>
 
@@ -776,9 +809,13 @@ export default function Home() {
           </div>
 
           <div className="space-y-4">
-            {faqs.map((faq) => (
-              <details
+            {faqs.map((faq, index) => (
+              <motion.details
                 key={faq.q}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : index * 0.06 }}
                 className="group rounded-xl border border-slate-200 bg-white p-6"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">
@@ -790,7 +827,7 @@ export default function Home() {
                 </summary>
 
                 <p className="mt-5 leading-7 text-slate-600">{faq.a}</p>
-              </details>
+              </motion.details>
             ))}
           </div>
         </div>
@@ -805,7 +842,12 @@ export default function Home() {
   <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
 
     {/* LEFT CONTENT */}
-    <div>
+    <motion.div
+      initial={{ opacity: 0, x: reduceMotion ? 0 : -24 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: reduceMotion ? 0 : 0.6 }}
+    >
       <p className="font-bold uppercase tracking-[3px] text-[#007DE3]">
         Need an Emergency Electrician?
       </p>
@@ -831,10 +873,16 @@ export default function Home() {
         <Zap size={16} className="mr-2 inline text-[#007DE3]" />
         Reliable electrical support across Greater Sydney.
       </p>
-    </div>
+    </motion.div>
 
     {/* RIGHT CALLBACK FORM */}
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
+    <motion.div
+      initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : 0.12 }}
+      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8"
+    >
 
       <h3 className="text-2xl font-black text-[#05070C]">
         Request a Callback
@@ -943,7 +991,7 @@ export default function Home() {
         </p>
 
       </form>
-    </div>
+    </motion.div>
 
   </div>
 </section>
@@ -1024,7 +1072,12 @@ export default function Home() {
 
 
 {/* MOBILE CALL BAR */}
-<div className="fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white p-3 lg:hidden">
+<motion.div
+  initial={{ y: reduceMotion ? 0 : 100 }}
+  animate={{ y: 0 }}
+  transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : 0.8 }}
+  className="fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white p-3 lg:hidden"
+>
 
   <a
     href={phoneLink}
@@ -1034,7 +1087,7 @@ export default function Home() {
     CALL NOW · {phone}
   </a>
 
-</div>
+</motion.div>
 
 
     </main>
